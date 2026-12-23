@@ -52,8 +52,10 @@ wget https://github.com/ifilot/p2000t-sdcard-cartridge-programs/releases/downloa
 wget https://github.com/ifilot/p2000t-sdcard-cartridge-programs/releases/download/latest/MONCRC16.PRG -O $ROOT_MOUNT/SD\ Cartridge\ Programs/MONCRC16.PRG
 
 # download latest firmwares (!0x40 variant implied!)
+# Both are required: if the latest firmware release lacks either binary, fail
+# the build rather than publishing an image without it.
 wget https://github.com/ifilot/p2000t-sdcard/releases/latest/download/LAUNCHER.BIN -O $ROOT_MOUNT/LAUNCHER.BIN
-wget https://github.com/ifilot/p2000t-sdcard/releases/latest/download/EZLAUNCH.BIN -O $ROOT_MOUNT/EZLAUNCH.BIN || true
+wget https://github.com/ifilot/p2000t-sdcard/releases/latest/download/EZLAUNCH.BIN -O $ROOT_MOUNT/EZLAUNCH.BIN
 
 # Step 8: Cleanup
 echo "Unmounting and cleaning up..."
